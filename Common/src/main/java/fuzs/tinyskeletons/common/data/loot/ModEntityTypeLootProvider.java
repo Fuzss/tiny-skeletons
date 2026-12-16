@@ -2,6 +2,7 @@ package fuzs.tinyskeletons.common.data.loot;
 
 import fuzs.puzzleslib.common.api.data.v3.loot.AbstractEntityLootSubProvider;
 import fuzs.tinyskeletons.common.init.ModRegistry;
+import fuzs.tinyskeletons.common.init.ModTags;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -54,7 +55,7 @@ public class ModEntityTypeLootProvider extends AbstractEntityLootSubProvider {
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
                                 .setRolls(ContextIntProviders.exactly(1))
-                                .add(TagEntry.expandTag(this.items.getOrThrow(ModRegistry.BABY_STRAY_THROWABLES_ITEM_TAG))
+                                .add(TagEntry.expandTag(this.items.getOrThrow(ModTags.Items.BABY_STRAY_THROWABLES))
                                         .apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
                                         .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments,
                                                 ContextFloatProviders.between(0.0F, 1.0F)))))
@@ -75,7 +76,7 @@ public class ModEntityTypeLootProvider extends AbstractEntityLootSubProvider {
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
                                 .setRolls(ContextIntProviders.exactly(1))
-                                .add(TagEntry.expandTag(this.items.getOrThrow(ModRegistry.BABY_BOGGED_THROWABLES_ITEM_TAG))
+                                .add(TagEntry.expandTag(this.items.getOrThrow(ModTags.Items.BABY_BOGGED_THROWABLES))
                                         .apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
                                         .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments,
                                                 ContextFloatProviders.between(0.0F, 1.0F)))))
@@ -97,7 +98,7 @@ public class ModEntityTypeLootProvider extends AbstractEntityLootSubProvider {
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
                                 .setRolls(ContextIntProviders.exactly(1))
-                                .add(TagEntry.expandTag(this.items.getOrThrow(ModRegistry.BABY_PARCHED_THROWABLES_ITEM_TAG))
+                                .add(TagEntry.expandTag(this.items.getOrThrow(ModTags.Items.BABY_PARCHED_THROWABLES))
                                         .apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
                                         .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments,
                                                 ContextFloatProviders.between(0.0F, 1.0F)))))

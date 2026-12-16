@@ -1,7 +1,7 @@
 package fuzs.tinyskeletons.common.client;
 
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.EntityRenderersContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
 import fuzs.puzzleslib.common.api.client.core.v1.context.LayerDefinitionsContext;
 import fuzs.tinyskeletons.common.client.model.geom.ModModelLayers;
 import fuzs.tinyskeletons.common.client.model.monster.skeleton.BabyBoggedModel;
@@ -20,14 +20,14 @@ import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 public class TinySkeletonsClient implements ClientModConstructor {
 
     @Override
-    public void onRegisterEntityRenderers(EntityRenderersContext context) {
-        context.registerEntityRenderer(ModRegistry.BABY_SKELETON_ENTITY_TYPE.value(), BabySkeletonRenderer::new);
-        context.registerEntityRenderer(ModRegistry.BABY_WITHER_SKELETON_ENTITY_TYPE.value(),
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.registerEntityRenderer(ModRegistry.BABY_SKELETON_ENTITY_TYPE, BabySkeletonRenderer::new);
+        context.registerEntityRenderer(ModRegistry.BABY_WITHER_SKELETON_ENTITY_TYPE,
                 BabyWitherSkeletonRenderer::new);
-        context.registerEntityRenderer(ModRegistry.BABY_STRAY_ENTITY_TYPE.value(), BabyStrayRenderer::new);
-        context.registerEntityRenderer(ModRegistry.BABY_BOGGED_ENTITY_TYPE.value(), BabyBoggedRenderer::new);
-        context.registerEntityRenderer(ModRegistry.BABY_PARCHED_ENTITY_TYPE.value(), BabyParchedRenderer::new);
-        context.registerEntityRenderer(ModRegistry.THROWN_ITEM_ENTITY_TYPE.value(), ThrownItemRenderer::new);
+        context.registerEntityRenderer(ModRegistry.BABY_STRAY_ENTITY_TYPE, BabyStrayRenderer::new);
+        context.registerEntityRenderer(ModRegistry.BABY_BOGGED_ENTITY_TYPE, BabyBoggedRenderer::new);
+        context.registerEntityRenderer(ModRegistry.BABY_PARCHED_ENTITY_TYPE, BabyParchedRenderer::new);
+        context.registerEntityRenderer(ModRegistry.THROWN_ITEM_ENTITY_TYPE, ThrownItemRenderer::new);
     }
 
     @Override

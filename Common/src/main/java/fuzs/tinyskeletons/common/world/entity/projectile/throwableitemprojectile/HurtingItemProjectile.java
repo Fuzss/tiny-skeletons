@@ -1,26 +1,17 @@
 package fuzs.tinyskeletons.common.world.entity.projectile.throwableitemprojectile;
 
 import fuzs.tinyskeletons.common.init.ModRegistry;
-import net.minecraft.core.particles.ItemParticleOption;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableBallProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult;
 
-/**
- * @see net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball
- */
-public class HurtingItemProjectile extends ThrowableItemProjectile {
+public class HurtingItemProjectile extends ThrowableBallProjectile {
 
     public HurtingItemProjectile(EntityType<? extends HurtingItemProjectile> entityType, Level level) {
         super(entityType, level);
@@ -40,6 +31,11 @@ public class HurtingItemProjectile extends ThrowableItemProjectile {
     }
 
     @Override
+    protected int getDamage(EntityHitResult hitResult) {
+        return 0;
+    }
+
+    @Override
     public void tick() {
         if (this.getItem().isEmpty()) {
             this.discard();
@@ -50,30 +46,10 @@ public class HurtingItemProjectile extends ThrowableItemProjectile {
 
     @Override
     public void handleEntityEvent(byte id) {
-        if (id == 3) {
-            if (!this.getItem().isEmpty()) {
-                ParticleOptions particleOptions = new ItemParticleOption(ParticleTypes.ITEM,
-                        ItemStackTemplate.fromNonEmptyStack(this.getItem()));
-                for (int i = 0; i < 8; i++) {
-                    this.level().addParticle(particleOptions, this.getX(), this.getY(), this.getZ(), 0.0, 0.0, 0.0);
-                }
-            }
+        if (id == EntityEvent.DEATH && this.getItem().isEmpty()) {
+            return;
         }
-    }
 
-    @Override
-    protected void onHitEntity(EntityHitResult result) {
-        super.onHitEntity(result);
-        Entity entity = result.getEntity();
-        entity.hurt(this.damageSources().thrown(this, this.getOwner()), 0.5F);
-    }
-
-    @Override
-    protected void onHit(HitResult result) {
-        super.onHit(result);
-        if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.broadcastEntityEvent(this, (byte) 3);
-            this.discard();
-        }
+        super.handleEntityEvent(id);
     }
 }

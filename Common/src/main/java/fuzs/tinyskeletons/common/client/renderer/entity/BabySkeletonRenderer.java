@@ -4,7 +4,7 @@ import fuzs.tinyskeletons.common.TinySkeletons;
 import fuzs.tinyskeletons.common.client.model.geom.ModModelLayers;
 import fuzs.tinyskeletons.common.client.model.monster.skeleton.BabySkeletonModel;
 import fuzs.tinyskeletons.common.client.renderer.entity.state.BabySkeletonRenderState;
-import fuzs.tinyskeletons.common.init.ModRegistry;
+import fuzs.tinyskeletons.common.init.ModTags;
 import fuzs.tinyskeletons.common.world.entity.monster.skeleton.BabySkeleton;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.AbstractSkeletonRenderer;
@@ -34,7 +34,7 @@ public class BabySkeletonRenderer extends AbstractSkeletonRenderer<BabySkeleton,
     @Override
     public void extractRenderState(BabySkeleton entity, BabySkeletonRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
-        if (state.getOffHandItemStack().is(ModRegistry.BABY_SKELETON_SECONDARY_WEAPONS_ITEM_TAG)) {
+        if (state.getOffHandItemStack().is(ModTags.Items.BABY_SKELETON_SECONDARY_WEAPONS)) {
             state.getOffHandItemState().clear();
         }
     }

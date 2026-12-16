@@ -1,16 +1,13 @@
 package fuzs.tinyskeletons.common.init;
 
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
-import fuzs.puzzleslib.common.api.init.v3.tags.TagFactory;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import fuzs.tinyskeletons.common.TinySkeletons;
 import fuzs.tinyskeletons.common.world.entity.monster.skeleton.*;
 import fuzs.tinyskeletons.common.world.entity.projectile.throwableitemprojectile.HurtingItemProjectile;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.item.Item;
 
 public class ModRegistry {
     static final RegistryManager REGISTRIES = RegistryManager.from(TinySkeletons.MOD_ID);
@@ -63,14 +60,6 @@ public class ModRegistry {
                     .sized(0.25F, 0.25F)
                     .clientTrackingRange(4)
                     .updateInterval(10));
-
-    static final TagFactory TAGS = TagFactory.make(TinySkeletons.MOD_ID);
-    public static final TagKey<Item> BABY_SKELETON_PRIMARY_WEAPONS_ITEM_TAG = TAGS.registerItemTag("baby_skeleton_primary_weapons");
-    public static final TagKey<Item> BABY_SKELETON_SECONDARY_WEAPONS_ITEM_TAG = TAGS.registerItemTag("baby_skeleton_secondary_weapons");
-    public static final TagKey<Item> BABY_BOGGED_THROWABLES_ITEM_TAG = TAGS.registerItemTag("baby_bogged_throwables");
-    public static final TagKey<Item> BABY_PARCHED_THROWABLES_ITEM_TAG = TAGS.registerItemTag("baby_parched_throwables");
-    public static final TagKey<Item> BABY_STRAY_THROWABLES_ITEM_TAG = TAGS.registerItemTag("baby_stray_throwables");
-    public static final TagKey<EntityType<?>> SKELETONS_ENTITY_TAG = TAGS.registerEntityTypeTag("skeletons");
 
     public static void bootstrap() {
         // NO-OP

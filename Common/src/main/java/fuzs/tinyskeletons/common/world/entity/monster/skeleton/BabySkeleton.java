@@ -1,6 +1,7 @@
 package fuzs.tinyskeletons.common.world.entity.monster.skeleton;
 
 import fuzs.tinyskeletons.common.init.ModRegistry;
+import fuzs.tinyskeletons.common.init.ModTags;
 import fuzs.tinyskeletons.common.util.BabySkeletonHelper;
 import fuzs.tinyskeletons.common.world.entity.ai.goal.RangedBowAttackWithoutStrafingGoal;
 import net.minecraft.server.level.ServerLevel;
@@ -87,14 +88,14 @@ public class BabySkeleton extends Skeleton {
             if (this.switchWeaponCooldown > 0) this.switchWeaponCooldown--;
             if (this.switchWeaponCooldown == 0) {
                 if (this.getTarget() != null && this.distanceToSqr(this.getTarget()) < 16.0) {
-                    if (this.getMainHandItem().is(ModRegistry.BABY_SKELETON_PRIMARY_WEAPONS_ITEM_TAG)
-                            && this.getOffhandItem().is(ModRegistry.BABY_SKELETON_SECONDARY_WEAPONS_ITEM_TAG)) {
+                    if (this.getMainHandItem().is(ModTags.Items.BABY_SKELETON_PRIMARY_WEAPONS)
+                            && this.getOffhandItem().is(ModTags.Items.BABY_SKELETON_SECONDARY_WEAPONS)) {
                         this.setHandItems(this.getOffhandItem(), this.getMainHandItem());
                         this.switchWeaponCooldown = 60;
                     }
                 } else if (this.getTarget() == null || this.distanceToSqr(this.getTarget()) > 36.0) {
-                    if (this.getMainHandItem().is(ModRegistry.BABY_SKELETON_SECONDARY_WEAPONS_ITEM_TAG)
-                            && this.getOffhandItem().is(ModRegistry.BABY_SKELETON_PRIMARY_WEAPONS_ITEM_TAG)) {
+                    if (this.getMainHandItem().is(ModTags.Items.BABY_SKELETON_SECONDARY_WEAPONS)
+                            && this.getOffhandItem().is(ModTags.Items.BABY_SKELETON_PRIMARY_WEAPONS)) {
                         this.setHandItems(this.getOffhandItem(), this.getMainHandItem());
                         this.switchWeaponCooldown = 60;
                     }
@@ -114,7 +115,7 @@ public class BabySkeleton extends Skeleton {
             this.goalSelector.removeGoal(this.meleeGoal);
             this.goalSelector.removeGoal(this.bowGoal);
             // Only use a bow when held in the main hand.
-            if (this.getMainHandItem().is(ModRegistry.BABY_SKELETON_PRIMARY_WEAPONS_ITEM_TAG)) {
+            if (this.getMainHandItem().is(ModTags.Items.BABY_SKELETON_PRIMARY_WEAPONS)) {
                 int attackInterval = this.getHardAttackInterval();
                 if (serverLevel.getDifficulty() != Difficulty.HARD) {
                     attackInterval = this.getAttackInterval();

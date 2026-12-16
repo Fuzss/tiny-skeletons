@@ -1,8 +1,7 @@
 package fuzs.tinyskeletons.common.world.entity.monster.skeleton;
 
-import fuzs.tinyskeletons.common.init.ModRegistry;
+import fuzs.tinyskeletons.common.init.ModTags;
 import fuzs.tinyskeletons.common.util.BabySkeletonHelper;
-import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
@@ -11,7 +10,6 @@ import net.minecraft.world.entity.monster.skeleton.Stray;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.ServerLevelAccessor;
 import org.jspecify.annotations.Nullable;
 
 public class BabyStray extends Stray {
@@ -22,18 +20,10 @@ public class BabyStray extends Stray {
         this.refreshDimensions();
     }
 
-    public static boolean checkBabyStraySpawnRules(EntityType<BabyStray> entityType, ServerLevelAccessor serverLevelAccessor, EntitySpawnReason entitySpawnReason, BlockPos blockPos, RandomSource randomSource) {
-        return checkStraySpawnRules((EntityType<Stray>) (EntityType<?>) entityType,
-                serverLevelAccessor,
-                entitySpawnReason,
-                blockPos,
-                randomSource);
-    }
-
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        BabySkeletonHelper.registerGoals(this, this.goalSelector, ModRegistry.BABY_STRAY_THROWABLES_ITEM_TAG);
+        BabySkeletonHelper.registerGoals(this, this.goalSelector, ModTags.Items.BABY_STRAY_THROWABLES);
     }
 
     @Override
@@ -54,7 +44,7 @@ public class BabyStray extends Stray {
     @Override
     protected void populateDefaultEquipmentSlots(RandomSource randomSource, DifficultyInstance difficulty) {
         super.populateDefaultEquipmentSlots(randomSource, difficulty);
-        BabySkeletonHelper.setThrowableItemInMainHand(this, randomSource, ModRegistry.BABY_STRAY_THROWABLES_ITEM_TAG);
+        BabySkeletonHelper.setThrowableItemInMainHand(this, randomSource, ModTags.Items.BABY_STRAY_THROWABLES);
     }
 
     @Override

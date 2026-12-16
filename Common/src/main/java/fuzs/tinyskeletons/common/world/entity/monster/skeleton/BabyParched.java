@@ -1,6 +1,6 @@
 package fuzs.tinyskeletons.common.world.entity.monster.skeleton;
 
-import fuzs.tinyskeletons.common.init.ModRegistry;
+import fuzs.tinyskeletons.common.init.ModTags;
 import fuzs.tinyskeletons.common.util.BabySkeletonHelper;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -26,7 +26,7 @@ public class BabyParched extends Parched {
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        BabySkeletonHelper.registerGoals(this, this.goalSelector, ModRegistry.BABY_PARCHED_THROWABLES_ITEM_TAG);
+        BabySkeletonHelper.registerGoals(this, this.goalSelector, ModTags.Items.BABY_PARCHED_THROWABLES);
     }
 
     @Override
@@ -47,7 +47,7 @@ public class BabyParched extends Parched {
     @Override
     protected void populateDefaultEquipmentSlots(RandomSource randomSource, DifficultyInstance difficulty) {
         super.populateDefaultEquipmentSlots(randomSource, difficulty);
-        BabySkeletonHelper.setThrowableItemInMainHand(this, randomSource, ModRegistry.BABY_PARCHED_THROWABLES_ITEM_TAG);
+        BabySkeletonHelper.setThrowableItemInMainHand(this, randomSource, ModTags.Items.BABY_PARCHED_THROWABLES);
     }
 
     @Override

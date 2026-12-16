@@ -15,6 +15,7 @@ import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -41,7 +42,7 @@ public class SkeletonSpawningHandler {
     public static EventResultHolder<InteractionResult> onUseEntity(Player player, Level level, InteractionHand interactionHand, Entity target, Vec3 hitVector) {
         ItemStack itemInHand = player.getItemInHand(interactionHand);
         if (target.isAlive() && itemInHand.getItem() instanceof SpawnEggItem) {
-            EntityType<?> entityType = SpawnEggItem.getType(itemInHand);
+            EntityType<?> entityType = TypedEntityData.getType(itemInHand);
             Holder<EntityType<?>> holder = BabySkeletonHelper.ADULT_TO_BABY_SKELETONS.get(entityType);
             if (holder != null && (target.getType() == holder.value() || target.getType() == entityType)) {
                 if (level instanceof ServerLevel serverLevel) {

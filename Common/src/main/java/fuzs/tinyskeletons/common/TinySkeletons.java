@@ -8,7 +8,6 @@ import fuzs.puzzleslib.common.api.event.v1.entity.player.PlayerInteractEvents;
 import fuzs.tinyskeletons.common.handler.SkeletonSpawningHandler;
 import fuzs.tinyskeletons.common.init.ModRegistry;
 import fuzs.tinyskeletons.common.util.BabySkeletonHelper;
-import fuzs.tinyskeletons.common.world.entity.monster.skeleton.BabyStray;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.monster.Monster;
@@ -48,7 +47,7 @@ public class TinySkeletons implements ModConstructor {
         context.registerSpawnPlacement(ModRegistry.BABY_STRAY_ENTITY_TYPE.value(),
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                BabyStray::checkBabyStraySpawnRules);
+                Monster::checkColdVariantSpawnRules);
         context.registerSpawnPlacement(ModRegistry.BABY_BOGGED_ENTITY_TYPE.value(),
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
