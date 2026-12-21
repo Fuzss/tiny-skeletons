@@ -1,4 +1,4 @@
-// 26.4	2026-12-16T12:40:19.492051	tinyskeletons-global/Tags for minecraft:entity_type
+// 26.4.1	2026-12-21T02:18:53.012838	tinyskeletons-global/Tags for minecraft:entity_type
 2fc956acfd1d1c2c95061113a94579d1a94b0147 data/minecraft/tags/entity_type/burn_in_daylight.json
 372f4768acffb405e601f6588b322dfe99078a9f data/minecraft/tags/entity_type/immune_to_freezing.json
 ced40725078b31eb9b56927ab5ac436dd97d947d data/minecraft/tags/entity_type/impact_projectiles.json
